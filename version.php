@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'assignsubmission_rplevidence';
-$plugin->version   = 2026120900;
+$plugin->version   = 2026120901;
 $plugin->requires  = 2025092600; // Moodle 5.1.
 $plugin->supported = [501, 501];
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.2.2';
+$plugin->release   = '0.2.3';

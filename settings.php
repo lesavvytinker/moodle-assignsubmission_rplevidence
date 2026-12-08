@@ -33,8 +33,9 @@ $settings->add(new admin_setting_configcheckbox('assignsubmission_rplevidence/de
 $settings->add(new admin_setting_configselect('assignsubmission_rplevidence/reusescope',
     new lang_string('reusescope', 'assignsubmission_rplevidence'),
     new lang_string('reusescope_help', 'assignsubmission_rplevidence'),
-    reuse_finder::SCOPE_CATEGORY,
+    reuse_finder::SCOPE_PARENT,
     [
+        reuse_finder::SCOPE_PARENT => new lang_string('scopeparent', 'assignsubmission_rplevidence'),
         reuse_finder::SCOPE_CATEGORY => new lang_string('scopecategory', 'assignsubmission_rplevidence'),
         reuse_finder::SCOPE_TOPLEVEL => new lang_string('scopetoplevel', 'assignsubmission_rplevidence'),
         reuse_finder::SCOPE_SITE => new lang_string('scopesite', 'assignsubmission_rplevidence'),

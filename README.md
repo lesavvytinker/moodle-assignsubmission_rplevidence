@@ -20,7 +20,7 @@ The learner shows which criteria (the competencies linked to the assignment) eac
 - Claims are stored per file name. Removing a file removes its claims, and notes are kept if the teacher later switches layout.
 
 ## Settings
-- Site (Plugins > Activity modules > Assignment > Submission plugins > RPL evidence): the reuse scope (same category, the default; same top-level category; or the whole site), maximum files, accepted types and maximum size.
+- Site (Plugins > Activity modules > Assignment > Submission plugins > RPL evidence): the reuse scope (parent category, the default, which covers every intake subcategory of a qualification; same category only; same top-level category; or the whole site), maximum files, accepted types and maximum size.
 - Per assignment: maximum files, maximum size, accepted types, "Let learners reuse evidence from sibling courses", learner evidence mapping (Off, Optional or Required before submitting), and mapping layout (per uploaded file or per criterion).
 
 Pairs with **PC matrix** (assignfeedback_pcmatrix), which lists these files in its per-PC evidence picker.

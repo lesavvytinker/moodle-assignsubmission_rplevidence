@@ -29,6 +29,8 @@ namespace assignsubmission_rplevidence\local;
 class reuse_finder {
     /** @var string Only courses in the same category. */
     const SCOPE_CATEGORY = 'category';
+    /** @var string Any course under the parent of the course's category (e.g. every intake of a qualification). */
+    const SCOPE_PARENT = 'parent';
     /** @var string Any course under the same top-level category. */
     const SCOPE_TOPLEVEL = 'toplevel';
     /** @var string Any course on the site. */
@@ -54,7 +56,7 @@ class reuse_finder {
             array $acceptedtypes, int $maxbytes): array {
         global $DB;
 
-        $scope = get_config('assignsubmission_rplevidence', 'reusescope') ?: self::SCOPE_CATEGORY;
+        $scope = get_config('assignsubmission_rplevidence', 'reusescope') ?: self::SCOPE_PARENT;
 
         $params = [
             'component' => self::COMPONENT,
@@ -137,14 +139,28 @@ class reuse_finder {
             return [$categoryid];
         }
 
-        // Top-level scope: the course's top-level category and everything beneath it.
         $path = $DB->get_field('course_categories', 'path', ['id' => $categoryid]);
         $parts = array_values(array_filter(explode('/', (string) $path)));
-        $topid = (int) ($parts[0] ?? $categoryid);
+        if ($scope === self::SCOPE_PARENT) {
+            // Parent scope: the parent of the course's category and everything beneath it, for example
+            // every intake subcategory of a qualification. A course in a top-level category has no
+            // parent, so its own category (and everything beneath it) is used instead.
+            $keep = max(1, count($parts) - 1);
+        } else {
+            // Top-level scope: the course's top-level category and everything beneath it.
+            $keep = 1;
+        }
+        $parts = array_slice($parts, 0, $keep);
+        if (empty($parts)) {
+            $parts = [$categoryid];
+        }
+        $topid = (int) end($parts);
+        // Category paths look like /3/7/12, so match on the chosen category's full path.
+        $toppath = '/' . implode('/', $parts);
 
         $like = $DB->sql_like('path', ':pathlike');
         $ids = $DB->get_fieldset_select('course_categories', 'id', "id = :topid OR $like",
-            ['topid' => $topid, 'pathlike' => '/' . $topid . '/%']);
+            ['topid' => $topid, 'pathlike' => $DB->sql_like_escape($toppath) . '/%']);
         return array_map('intval', $ids);
     }
 }

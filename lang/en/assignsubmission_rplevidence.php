@@ -93,8 +93,13 @@ $string['reuseheading'] = 'Reuse evidence you have already submitted';
 $string['reuseintro'] = 'Tick any files from your other RPL courses that also apply here. They are added to this submission when you save, so you do not need to upload them again.';
 $string['reuseoption'] = '{$a->filename} <span class="text-muted small">({$a->course}, {$a->assignment}, {$a->size}, {$a->date})</span>';
 $string['reusescope'] = 'Where learners can reuse evidence from';
-$string['reusescope_help'] = 'Which courses a learner\'s earlier RPL evidence can come from. "Same category" suits one RPL subcategory per qualification. Learners only ever see their own files.';
+$string['reusescope_help'] = 'Which courses a learner\'s earlier RPL evidence can come from. Learners only ever see their own files.
+
+* **Courses under the parent category** (default) suits one category per qualification with a subcategory per intake: evidence from the June intake can be reused in the August intake of the same qualification, but not in another qualification. A course in a top-level category uses its own category and everything beneath it.
+* **Courses in the same category** only looks at courses sitting directly in the same category, not its subcategories.
+* **Courses under the same top-level category** reaches up to the top of the category tree, which may span several qualifications.';
 $string['scopecategory'] = 'Courses in the same category';
+$string['scopeparent'] = 'Courses under the parent category (e.g. every intake of a qualification)';
 $string['scopesite'] = 'Any course on the site';
 $string['scopetoplevel'] = 'Courses under the same top-level category';
 $string['toomanyfiles'] = 'You can add up to {$a} files to this submission, counting uploads and reused files together.';

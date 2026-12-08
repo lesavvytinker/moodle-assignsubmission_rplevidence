@@ -42,5 +42,14 @@ function xmldb_assignsubmission_rplevidence_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120700, 'assignsubmission', 'rplevidence');
     }
 
+    if ($oldversion < 2026120902) {
+        // The default reuse scope is now the parent category (every intake of a qualification).
+        // Move sites still on the old default across to it.
+        if (get_config('assignsubmission_rplevidence', 'reusescope') === 'category') {
+            set_config('reusescope', 'parent', 'assignsubmission_rplevidence');
+        }
+        upgrade_plugin_savepoint(true, 2026120902, 'assignsubmission', 'rplevidence');
+    }
+
     return true;
 }

@@ -19,6 +19,13 @@ The learner shows which criteria (the competencies linked to the assignment) eac
 - **Required** blocks "Submit for grading" until every criterion has at least one file claimed. This only applies when the assignment asks learners to click Submit; otherwise there's no submit step to check.
 - Claims are stored per file name. Removing a file removes its claims, and notes are kept if the teacher later switches layout.
 
+## Where the wording comes from
+The mapping page (tiles, the criteria list for each file, and the list of criteria not claimed yet) and the assessor's table of claims show each competency's **description**, not its title (Moodle's *Short name*), because long titles are often cut off with "…". When you build a framework, put the full wording in the description, and keep the title the same apart from being cut off if it's too long.
+- If the description leaves out the number at the start of the title ("1.2", "PE1"), it's added.
+- With no description, the title is shown. Units (the top level) keep their title unless it's cut off.
+- Sub-points: a sub-point's description can give its parent's wording in brackets at the end, such as "KE3.1: mental health (issues affecting client groups, including)". It's left out under the parent's heading, and shown on its own line where there's no heading.
+- With the per criterion layout, a description with lists or several paragraphs keeps its layout, under the title.
+
 ## Settings
 - Site (Plugins > Activity modules > Assignment > Submission plugins > RPL evidence): the reuse scope (parent category, the default, which covers every intake subcategory of a qualification; same category only; same top-level category; or the whole site), maximum files, accepted types and maximum size.
 - Per assignment: maximum files, maximum size, accepted types, "Let learners reuse evidence from sibling courses", learner evidence mapping (Off, Optional or Required before submitting), and mapping layout (per uploaded file or per criterion).

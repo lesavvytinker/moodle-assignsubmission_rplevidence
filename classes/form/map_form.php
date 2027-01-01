@@ -69,8 +69,7 @@ class map_form extends \moodleform {
                     html_writer::start_div('pcm-grid'));
                 foreach ($group['competencies'] as $competencyid => $competency) {
                     $mform->addElement('html', html_writer::start_div('pcm-tile') .
-                        html_writer::div(claims::label($competency, $context), 'pcm-tile-title') .
-                        claims::description($competency, $context));
+                        claims::heading($competency, $context));
                     $mform->addElement('autocomplete', 'pcfiles[' . $competencyid . ']',
                         get_string('mapfilesforpc', 'assignsubmission_rplevidence'), $fileoptions, [
                             'multiple' => true,
@@ -88,7 +87,7 @@ class map_form extends \moodleform {
             $pcoptions = [];
             foreach (claims::group_by_element($competencies, $context) as $group) {
                 foreach ($group['competencies'] as $competencyid => $competency) {
-                    $pcoptions[$competencyid] = strip_tags(claims::label($competency, $context));
+                    $pcoptions[$competencyid] = claims::line($competency, $context, true);
                 }
             }
             $mform->addElement('html', html_writer::start_tag('section', ['class' => 'pcm-group pcm-accent-1']) .

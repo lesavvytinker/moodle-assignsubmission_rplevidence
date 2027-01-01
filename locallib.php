@@ -618,7 +618,7 @@ class assign_submission_rplevidence extends assign_submission_plugin {
                     ? implode('<br>', array_map('s', $entry['files']))
                     : html_writer::span(get_string('mapnotclaimed', self::COMPONENT), 'badge bg-warning text-dark');
                 $table->data[] = [
-                    claims::label($competency, $context),
+                    claims::line($competency, $context, false),
                     $files,
                     implode('<br>', array_map(function($note) {
                         return nl2br(s($note));

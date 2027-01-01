@@ -224,7 +224,9 @@ class claims {
                         $parents[$parentid] = \core_competency\competency::get_record(['id' => $parentid]);
                     }
                     if ($parents[$parentid]) {
-                        $label = self::label($parents[$parentid], $context);
+                        // Without the list of its sub-points, which follow.
+                        $label = self::with_idnumber($parents[$parentid],
+                            wording::parts($parents[$parentid]->to_record(), $context)->lead);
                     }
                 }
                 $groups[$parentid] = ['label' => $label, 'competencies' => []];
@@ -235,43 +237,63 @@ class claims {
     }
 
     /**
-     * Readable competency label (ID number then short name).
+     * A competency's ID number and full wording (from its description), shown on its own: for a sub-point, its parent's
+     * wording goes on a line below.
      *
      * @param \core_competency\competency $competency
      * @param \context $context
-     * @return string
+     * @return string HTML
      */
     public static function label($competency, \context $context): string {
-        $label = format_string($competency->get('shortname'), true, ['context' => $context]);
-        $idnumber = (string) $competency->get('idnumber');
-        if ($idnumber !== '' && $idnumber !== $competency->get('shortname')) {
-            $label = s($idnumber) . ' ' . $label;
-        }
-        return $label;
+        $parts = wording::parts($competency->to_record(), $context);
+        return self::with_idnumber($competency, $parts->main) .
+            ($parts->parent === '' ? '' : \html_writer::div(s($parts->parent), 'small text-muted'));
     }
 
     /**
-     * Full description HTML, unless it only repeats the short name.
+     * A competency's ID number and full wording on one line: with its parent's in brackets, for a list to choose from, or
+     * without, under its parent's heading.
      *
      * @param \core_competency\competency $competency
      * @param \context $context
-     * @return string
+     * @param bool $withparent
+     * @return string HTML
      */
-    public static function description($competency, \context $context): string {
-        $description = (string) $competency->get('description');
-        if (trim(strip_tags($description)) === '') {
-            return '';
+    public static function line($competency, \context $context, bool $withparent): string {
+        $parts = wording::parts($competency->to_record(), $context);
+        return self::with_idnumber($competency, $parts->main .
+            ($withparent && $parts->parent !== '' ? ' (' . $parts->parent . ')' : ''));
+    }
+
+    /**
+     * The criterion at the top of a tile: its full wording once, or its title above the description when the description
+     * has lists or several paragraphs.
+     *
+     * @param \core_competency\competency $competency
+     * @param \context $context
+     * @return string HTML
+     */
+    public static function heading($competency, \context $context): string {
+        if (!wording::has_layout($competency->to_record())) {
+            $parts = wording::parts($competency->to_record(), $context);
+            return \html_writer::div(self::with_idnumber($competency, $parts->lead), 'pcm-tile-title') .
+                ($parts->points ? \html_writer::div(\html_writer::alist(array_map('s', $parts->points)), 'pcm-tile-desc') : '');
         }
-        $normalise = function(string $text): string {
-            $text = \core_text::strtolower(trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5)));
-            $text = preg_replace('/^[a-z]{1,4}\d+(\.\d+)*\s+/', '', $text);
-            $text = preg_replace('/(\.\.\.|…)$/u', '', $text);
-            return preg_replace('/\s+/', ' ', trim($text, " \t\n\r\0\x0B.:;,"));
-        };
-        if ($normalise($description) === $normalise((string) $competency->get('shortname'))) {
-            return '';
-        }
-        return \html_writer::div(format_text($description, $competency->get('descriptionformat'),
-            ['context' => $context]), 'pcm-tile-desc');
+        $title = format_string($competency->get('shortname'), true, ['context' => $context, 'escape' => false]);
+        return \html_writer::div(self::with_idnumber($competency, $title), 'pcm-tile-title') .
+            \html_writer::div(format_text($competency->get('description'), $competency->get('descriptionformat'),
+                ['context' => $context]), 'pcm-tile-desc');
+    }
+
+    /**
+     * Put a competency's ID number in front of its wording, unless it's already there.
+     *
+     * @param \core_competency\competency $competency
+     * @param string $text Plain text
+     * @return string HTML
+     */
+    protected static function with_idnumber($competency, string $text): string {
+        $idnumber = (string) $competency->get('idnumber');
+        return s($idnumber === '' || str_starts_with($text, $idnumber) ? $text : $idnumber . ' ' . $text);
     }
 }
